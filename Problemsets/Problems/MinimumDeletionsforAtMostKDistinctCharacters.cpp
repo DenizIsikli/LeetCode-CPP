@@ -1,23 +1,13 @@
-#include <string>
-#include <unordered_map>
-#include <vector>
-#include <algorithm>
-
-
+#include<bits/stdc++.h>
 using namespace std;
-
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        unordered_map<char,int>fq;
-        for(char&c:s)fq[c]++;
-        vector<int>freq;
-        for(auto&it:fq)freq.push_back(it.second);
-        sort(freq.begin(),freq.end(),greater<int>());
-        int n=freq.size();
-        if(n<=k)return 0;
+        int v[26]={0};
+        for(auto&c:s)v[c-'a']++;
+        sort(v,v+26);
         int ans=0;
-        for(int i=k;i<n;i++)ans+=freq[i];
+        for(int i=0;i<26-k;i++)ans+=v[i];
         return ans;
     }
 };
