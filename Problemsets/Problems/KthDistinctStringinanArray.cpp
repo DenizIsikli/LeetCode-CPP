@@ -1,16 +1,14 @@
-#include <string>
-#include <vector>
-#include <unordered_map>
-
+#include<bits/stdc++.h>
+using namespace std;
 class Solution {
 public:
-    std::string kthDistinct(std::vector<std::string>& arr, int k) {
-        std::unordered_map<std::string, int> mp;
-        for (auto &c : arr) ++mp[c];
-        for (auto &c : arr) {
-            if (mp[c] == 1) {
-                if (k == 1) return c;
-                --k;
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string,int>mp;
+        for(auto&c:arr)mp[c]++;
+        for(auto&c:arr){
+            if(mp[c]==1){
+                if(k==1)return c;
+                k--;
             }
         }
         return "";
