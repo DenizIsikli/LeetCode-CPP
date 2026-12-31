@@ -1,17 +1,16 @@
-#include <vector>
-
+#include<bits/stdc++.h>
+using namespace std;
 class Solution {
 public:
-    int findCenter(std::vector<std::vector<int>>& edges) {
-        std::vector<int> degree(10e5+1, 0);
-        for (auto &edge : edges) {
-            degree[edge[0]]++;
-            degree[edge[1]]++;
+    int findCenter(vector<vector<int>>& edges) {
+        unordered_map<int,int>fq;
+        for(auto&edge:edges){
+            fq[edge[0]]++;
+            fq[edge[1]]++;
         }
-
-        for (int i = 1; i <= 10e5; i++) {
-            if (degree[i] == edges.size()) {
-                return i;
+        for(auto&[node,count]:fq){
+            if(count==edges.size()){
+                return node;
             }
         }
         return -1;
